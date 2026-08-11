@@ -1,0 +1,121 @@
+﻿<Window x:Class="Clock.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Clock"
+        WindowStyle="None"
+        Title="Widget "
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowState="Maximized"
+        Topmost="True"
+        >
+
+    
+
+        <Window.Resources>
+
+            <Storyboard x:Key="showStoryboardAnimation">
+
+
+
+                <DoubleAnimation Storyboard.TargetName="TextBox"
+                                 Storyboard.TargetProperty="Opacity"
+                                 From="0"
+                                 To="1"
+                                 Duration="0:0:1"/>
+                
+                
+                <DoubleAnimation Storyboard.TargetName="ClockScale"
+                                 Storyboard.TargetProperty="ScaleX"
+                                 From="0.8"
+                                 To="1"
+                                 Duration="0:0:1"/>
+                
+                <DoubleAnimation Storyboard.TargetName="ClockScale"
+                                 Storyboard.TargetProperty="ScaleY"
+                                 From="0.8"
+                                 To="1"
+                                 Duration="0:0:1"/>
+                
+                <DoubleAnimation Storyboard.TargetName="ClockMove"
+                                 Storyboard.TargetProperty="Y"
+                                 From="20"
+                                 To="0"
+                                 Duration="0:0:1"/>
+
+   
+            </Storyboard>
+
+            <Storyboard x:Key="hideStoryboardAnimation">
+
+                <DoubleAnimation Storyboard.TargetName="TextBox"
+                                 Storyboard.TargetProperty="Opacity"
+                                 From="1"
+                                 To="0"
+                                 Duration="0:0:1"/>
+
+                <DoubleAnimation Storyboard.TargetName="ClockScale" 
+                                 Storyboard.TargetProperty="ScaleX" 
+                                 From="1" 
+                                 To="0.95" 
+                                 Duration="0:0:1"/>
+
+                <DoubleAnimation Storyboard.TargetName="ClockScale" 
+                                 Storyboard.TargetProperty="ScaleY" 
+                                 From="1" 
+                                 To="0.95" 
+                                 Duration="0:0:1"/>
+
+
+                <DoubleAnimation Storyboard.TargetName="ClockMove" 
+                                 Storyboard.TargetProperty="Y" 
+                                 From="0" 
+                                 To="10" 
+                                 Duration="0:0:1"/>
+
+            </Storyboard>
+            
+        </Window.Resources>
+        
+        
+
+        
+    
+    <Grid>
+
+        <TextBlock x:Name="TextBox"
+                   Text="00:00:00"
+                   FontSize="66"
+                   FontWeight="Bold"
+                   Foreground="White"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center">
+
+            <TextBlock.Effect>
+                <DropShadowEffect BlurRadius="10" Color="AliceBlue" Opacity="0.7"/>
+            </TextBlock.Effect>
+
+            <TextBlock.RenderTransform>
+
+                <TransformGroup>
+
+                    <ScaleTransform
+                        x:Name="ClockScale"
+                        ScaleX="0.8"
+                        ScaleY="0.8"/>
+
+                    <TranslateTransform
+                        x:Name="ClockMove"
+                        Y="20"/>
+
+                </TransformGroup>
+
+            </TextBlock.RenderTransform>
+
+        </TextBlock>
+
+    </Grid>
+    
+</Window>
